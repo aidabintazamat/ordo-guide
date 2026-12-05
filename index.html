@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORDO Гид</title>
+<meta name="description" content="Пошаговые инструкции по платформе ORDO для директоров, методистов и воспитателей детских садов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#7CB342; --green-d:#5E9A2C; --green-bg:#F1F8E9; --red:#E53935;
+  --ink:#1F2933; --ink-2:#52606D; --ink-3:#8A96A3; --line:#E6EAEE;
+  --bg:#F5F7F9; --card:#FFFFFF; --hover:#F0F4F1; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#E8EDF2; --ink-2:#B4BEC8; --ink-3:#8593A1; --line:#2A333C; --bg:#12171C; --card:#1A2128; --hover:#212A32; --green-bg:#1F2B17; --shadow:none;}}
+:root[data-theme="dark"]{--ink:#E8EDF2; --ink-2:#B4BEC8; --ink-3:#8593A1; --line:#2A333C; --bg:#12171C; --card:#1A2128; --hover:#212A32; --green-bg:#1F2B17; --shadow:none;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 24px}
+.logo{flex:none;display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.logo b{color:var(--green)}
+.logo span{font-weight:600;color:var(--ink-2)}
+.search{position:relative;flex:1;max-width:620px;min-width:0}
+.search input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 16px 0 44px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);outline:none;transition:border-color .15s}
+.search input:focus{border-color:var(--green);background:var(--card)}
+.search svg{position:absolute;left:14px;top:13px;width:20px;height:20px;color:var(--ink-3)}
+.results{position:absolute;left:0;right:0;top:52px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:60vh;overflow:auto;display:none}
+.results.open{display:block}
+.results a{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+.results a:last-child{border-bottom:0}
+.results a:hover,.results a.sel{background:var(--hover)}
+.results .rt{font-weight:700;font-size:15px}
+.results .rc{font-size:13px;color:var(--ink-3)}
+.results .empty{padding:14px 16px;color:var(--ink-3)}
+.burger{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px}
+
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:260px 1fr;gap:32px;padding:28px 24px 64px}
+.side{position:sticky;top:96px;align-self:start}
+.side h4{margin:0 0 8px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:600;color:var(--ink-2);font-size:15px}
+.side a:hover{background:var(--hover);color:var(--ink)}
+.side a.on{background:var(--green-bg);color:var(--green-d)}
+.side a .n{margin-left:auto;font-size:12px;color:var(--ink-3);font-weight:600}
+.ico{width:20px;height:20px;flex:none}
+
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#7CB342 0%,#5E9A2C 100%);color:#fff;border-radius:20px;padding:36px 36px 32px;margin-bottom:28px}
+.hero h1{margin:0 0 6px;font-size:32px;letter-spacing:-.02em;line-height:1.2}
+.hero p{margin:0;opacity:.92;font-size:16px;max-width:560px}
+.sec-t{font-size:22px;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+
+/* accordion */
+.acc{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:32px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc details:last-child{border-bottom:0}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 20px;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .num{width:28px;height:28px;border-radius:50%;background:var(--green-bg);color:var(--green-d);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.acc summary .chev{margin-left:auto;transition:transform .2s;color:var(--ink-3)}
+.acc details[open] summary .chev{transform:rotate(180deg)}
+.acc .body{padding:0 20px 18px 62px;color:var(--ink-2)}
+.acc .body a.more{display:inline-flex;margin-top:8px;font-weight:700;color:var(--green-d)}
+
+/* category cards */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cat{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow);transition:transform .15s}
+.cat:hover{transform:translateY(-2px)}
+.cat .ci{width:40px;height:40px;border-radius:12px;background:var(--green-bg);color:var(--green-d);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cat h3{margin:0 0 4px;font-size:16px}
+.cat p{margin:0;font-size:13px;color:var(--ink-3)}
+
+/* list */
+.crumbs{font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.crumbs a:hover{color:var(--green-d)}
+.list{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.list a{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:600}
+.list a:last-child{border-bottom:0}
+.list a:hover{background:var(--hover)}
+.list a .chev{margin-left:auto;color:var(--ink-3)}
+h1.page{font-size:30px;letter-spacing:-.02em;line-height:1.25;margin:0 0 18px}
+
+/* article */
+.art{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:32px 36px}
+.answer{background:var(--green-bg);border-left:4px solid var(--green);padding:14px 18px;border-radius:10px;font-size:16px;margin:0 0 28px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{position:relative;padding-left:52px;margin-bottom:26px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step p{margin:2px 0 12px;font-size:17px}
+.step b{font-weight:700}
+.step .note{font-size:14px;color:var(--ink-2);background:var(--bg);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.mark{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;vertical-align:1px}
+.rel{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.rel h3{margin:0 0 10px;font-size:16px}
+.rel a{display:block;padding:8px 0;font-weight:600;color:var(--green-d)}
+.rel a:hover{text-decoration:underline}
+.help{margin-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
+.help button{border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--ink-2)}
+.help button:hover{border-color:var(--green);color:var(--green-d)}
+
+.lb{position:fixed;inset:0;background:rgba(10,14,18,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--ink-3);font-size:13px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:16px 16px 48px;gap:0}
+  .top-in{padding:10px 16px;gap:10px}
+  .logo span{display:none}
+  .burger{display:flex}
+  .side{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--card);z-index:40;padding:20px 12px;transform:translateX(-100%);transition:transform .2s;overflow:auto;box-shadow:var(--shadow)}
+  .side.open{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;display:none}
+  .scrim.open{display:block}
+  .hero{padding:24px 20px;border-radius:16px}
+  .hero h1{font-size:24px}
+  .art{padding:20px 16px;border-radius:16px}
+  .step{padding-left:44px}
+  .step p{font-size:16px}
+  h1.page{font-size:24px}
+  .acc .body{padding-left:20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <button class="burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="#/"><div><b>ORDO</b> Гид</div><span>для детских садов</span></a>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Поиск: «добавить ребёнка», «меню», «табель»…" autocomplete="off" aria-label="Поиск по инструкциям">
+      <div class="results" id="results"></div>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="wrap">
+  <nav class="side" id="side"></nav>
+  <main id="main"></main>
+</div>
+<footer>ORDO Гид · kz.ordo.education · На скриншотах имена, телефоны, ИИН, даты рождения и фото заменены или скрыты.</footer>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="articles.js"></script>
+<script>
+(function(){
+const C=window.ORDO_CATEGORIES, A=window.ORDO_ARTICLES, TOP=window.ORDO_TOP10;
+const byId=Object.fromEntries(A.map(a=>[a.id,a])), catById=Object.fromEntries(C.map(c=>[c.id,c]));
+const $=s=>document.querySelector(s);
+const ICONS={
+ rocket:'<path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5M14 4c3 0 6 3 6 6l-7 7-6-6 7-7Z"/><circle cx="15" cy="9" r="1.5"/>',
+ kids:'<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2"/><path d="M15 14.5c2.8-.6 6 1.2 6 4.5"/>',
+ funnel:'<path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"/>',
+ team:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h7"/>',
+ food:'<path d="M6 3v8M4 3v4a2 2 0 0 0 4 0V3M6 11v10M16 3c-2 2-2 6 0 8v10"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 9h18"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/>'
+};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
+const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chev"><path d="m9 6 6 6-6 6"/></svg>';
+const chevDown='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chev"><path d="m6 9 6 6 6-6"/></svg>';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\(метк[аи] (\d+)(?:–(\d+))?\)/g,(m,a,b)=>b?`<span class="mark">${a}</span>–<span class="mark">${b}</span>`:`<span class="mark">${a}</span>`);
+const plain=s=>s.replace(/\*\*/g,'').replace(/\s*\(метк[аи][^)]*\)/g,'');
+
+function side(active){
+  $('#side').innerHTML='<h4>Разделы</h4>'+`<a href="#/" class="${active==='home'?'on':''}">${ico('home')}Главная</a>`+
+   C.map(c=>`<a href="#/c/${c.id}" class="${active===c.id?'on':''}">${ico(c.icon)}${c.name}<span class="n">${A.filter(a=>a.cat===c.id).length}</span></a>`).join('');
+}
+function home(){
+  side('home');
+  $('#main').innerHTML=`
+  <section class="hero"><h1>Чем помочь?</h1><p>Пошаговые инструкции по ORDO с картинками: куда нажать и что заполнить. Начните с поиска вверху или выберите раздел.</p></section>
+  <h2 class="sec-t">Топ-10 вопросов</h2>
+  <div class="acc">${TOP.map((id,i)=>{const a=byId[id];return `<details><summary><span class="num">${i+1}</span>${esc(a.title)}${chevDown}</summary><div class="body">${md(a.answer)}<br><a class="more" href="#/a/${a.id}">Пошаговая инструкция →</a></div></details>`}).join('')}</div>
+  <h2 class="sec-t">Разделы</h2>
+  <div class="cats">${C.map(c=>{const n=A.filter(a=>a.cat===c.id);return `<a class="cat" href="#/c/${c.id}"><div class="ci">${ico(c.icon)}</div><h3>${c.name}</h3><p>${n.length} ${n.length===1?'статья':n.length<5?'статьи':'статей'}</p></a>`}).join('')}</div>`;
+}
+function cat(id){
+  const c=catById[id]; if(!c) return home();
+  side(id);
+  $('#main').innerHTML=`<div class="crumbs"><a href="#/">Главная</a> › ${c.name}</div><h1 class="page">${c.name}</h1>
+  <div class="list">${A.filter(a=>a.cat===id).map(a=>`<a href="#/a/${a.id}">${esc(a.title)}${chev}</a>`).join('')}</div>`;
+}
+function art(id){
+  const a=byId[id]; if(!a) return home();
+  const c=catById[a.cat]; side(a.cat);
+  let prev=null;
+  const steps=a.steps.map(s=>{
+    const showImg=s.img&&s.img!==prev; prev=s.img||prev;
+    return `<li class="step"><p>${md(s.t)}</p>${s.note?`<div class="note">${md(s.note)}</div>`:''}${showImg?`<img class="shot" loading="lazy" src="img/${s.img}" alt="${esc(plain(s.t))}">`:''}</li>`;
+  }).join('');
+  $('#main').innerHTML=`<div class="crumbs"><a href="#/">Главная</a> › <a href="#/c/${c.id}">${c.name}</a></div>
+  <article class="art"><h1 class="page">${esc(a.title)}</h1><p class="answer">${md(a.answer)}</p><ol class="steps">${steps}</ol>
+  ${a.related&&a.related.length?`<div class="rel"><h3>Похожие вопросы</h3>${a.related.map(r=>byId[r]?`<a href="#/a/${r}">${esc(byId[r].title)}</a>`:'').join('')}</div>`:''}
+  <div class="help">Статья помогла? <button data-v="1">Да</button><button data-v="0">Нет</button></div></article>`;
+  document.querySelectorAll('.help button').forEach(b=>b.onclick=()=>{b.parentElement.innerHTML=b.dataset.v==='1'?'Спасибо!':'Спасибо, мы дополним статью. Можно спросить AI-помощника в кабинете ORDO.'});
+}
+function route(){
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  if(h[0]==='a') art(h[1]); else if(h[0]==='c') cat(h[1]); else home();
+  window.scrollTo(0,0); closeSide();
+}
+/* search */
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s]/gu,' ');
+const idx=A.map(a=>({a,t:norm(a.title),b:norm([a.answer,a.tags||'',catById[a.cat].name,...a.steps.map(s=>plain(s.t)+' '+(s.note||''))].join(' '))}));
+function search(q){
+  const ws=norm(q).split(/\s+/).filter(w=>w.length>1); if(!ws.length) return [];
+  return idx.map(x=>{let sc=0;for(const w of ws){const st=w.length>4?w.slice(0,w.length-2):w;
+     if(x.t.includes(st)) sc+=5; else if(x.b.includes(st)) sc+=1; else return null;} return {a:x.a,sc};})
+   .filter(Boolean).sort((p,q)=>q.sc-p.sc).slice(0,8);
+}
+const q=$('#q'), R=$('#results'); let sel=-1;
+function renderRes(){
+  const r=search(q.value); sel=-1;
+  if(!q.value.trim()){R.classList.remove('open');return}
+  R.innerHTML=r.length?r.map(x=>`<a href="#/a/${x.a.id}"><div class="rt">${esc(x.a.title)}</div><div class="rc">${catById[x.a.cat].name}</div></a>`).join(''):'<div class="empty">Ничего не нашлось. Попробуйте другое слово: «группа», «оплата», «меню».</div>';
+  R.classList.add('open');
+}
+q.addEventListener('input',renderRes);
+q.addEventListener('focus',renderRes);
+q.addEventListener('keydown',e=>{const items=[...R.querySelectorAll('a')];if(!items.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((x,i)=>x.classList.toggle('sel',i===sel))}
+  if(e.key==='Enter'){location.hash=(items[sel>=0?sel:0]).getAttribute('href');R.classList.remove('open');q.blur()}
+  if(e.key==='Escape'){R.classList.remove('open');q.blur()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))R.classList.remove('open'); if(e.target.closest('.results a')){R.classList.remove('open');q.value=''}});
+/* lightbox */
+const lb=$('#lb');
+document.addEventListener('click',e=>{const im=e.target.closest('.shot');if(im){lb.querySelector('img').src=im.src;lb.classList.add('open')}});
+lb.onclick=()=>lb.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+/* mobile menu */
+function closeSide(){$('#side').classList.remove('open');$('#scrim').classList.remove('open')}
+$('#burger').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('open')};
+$('#scrim').onclick=closeSide;
+window.addEventListener('hashchange',route); route();
+})();
+</script>
+</body>
+</html>
